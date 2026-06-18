@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean Hair &amp; Makeup by Lee — San Francisco</title>
+<meta name="description" content="Relaxed, upscale Korean hair salon in San Francisco's Sunset District. Cut, color, perm, and makeup. 4.9 stars, 114 reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2420;
+    --ink-soft:#4D5750;
+    --paper:#EEF1EB;
+    --paper-deep:#E1E7DF;
+    --paper-line: rgba(30,36,32,0.12);
+    --celadon:#6E8F7C;
+    --celadon-deep:#33493D;
+    --celadon-deeper:#26352C;
+    --blush:#E2A99B;
+    --blush-deep:#C57F6F;
+    --gold:#B6995A;
+    --cream:#F6F3EC;
+    --max:1180px;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 22px;}}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--celadon);
+  }
+  .eyebrow.on-dark{color:var(--blush);}
+
+  h1,h2,h3{font-family:'Italiana', serif; font-weight:400; margin:0; letter-spacing:0.01em;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:20px 0;
+    transition:background .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.solid{
+    background:rgba(238,241,235,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--paper-line);
+  }
+  header.solid .nav-name, header.solid .nav-links a{color:var(--ink);}
+  header.solid .nav-links a:hover{color:var(--celadon-deep);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between;}
+  .nav-name{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--cream);
+    transition:color .4s var(--ease);
+  }
+  .nav-name b{color:var(--blush); font-weight:500;}
+  .nav-links{display:flex; align-items:center; gap:30px;}
+  .nav-links a{
+    font-size:14px; color:var(--cream); opacity:.88;
+    transition:color .3s var(--ease), opacity .3s var(--ease);
+  }
+  .nav-links a:hover{opacity:1; color:var(--blush);}
+  .nav-call{
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+    padding:9px 18px; border:1px solid currentColor; border-radius:30px;
+  }
+  .nav-burger{display:none; background:none; border:0; cursor:pointer; padding:4px;}
+  .nav-burger span{display:block; width:22px; height:2px; background:var(--cream); margin:5px 0; transition:background .3s;}
+  header.solid .nav-burger span{background:var(--ink);}
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+      background:var(--celadon-deeper); flex-direction:column; align-items:flex-start;
+      justify-content:center; gap:26px; padding:0 40px;
+      transform:translateX(100%); transition:transform .45s var(--ease);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:18px; color:var(--cream) !important;}
+    .nav-call{order:99;}
+    .nav-burger{display:block; z-index:60;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:radial-gradient(120% 90% at 78% 18%, #3C5749 0%, var(--celadon-deep) 45%, var(--celadon-deeper) 100%);
+    color:var(--cream);
+    overflow:hidden;
+    display:flex; align-items:center;
+    padding-top:90px;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; align-items:center; gap:40px;
+    width:100%;
+  }
+  .hero h1{
+    font-size:clamp(48px,7.4vw,92px);
+    line-height:1.04;
+    color:var(--cream);
+  }
+  .hero h1 em{font-style:normal; color:var(--blush);}
+  .hero .lede{
+    margin:26px 0 34px; max-width:480px; color:#D9E2DA; font-size:17px;
+  }
+  .rating-row{display:flex; align-items:center; gap:14px; margin-bottom:30px;}
+  .stars{color:var(--gold); font-size:18px; letter-spacing:2px;}
+  .rating-text{font-family:'JetBrains Mono',monospace; font-size:13px; color:#C9D4CB;}
+  .rating-text b{color:var(--cream); font-weight:500;}
+
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 26px; border-radius:32px; font-size:14px; font-weight:500;
+    transition:transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .btn-primary{background:var(--blush); color:#2A1B16;}
+  .btn-primary:hover{background:var(--cream); transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(246,243,236,0.45); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--cream); background:rgba(246,243,236,0.08); transform:translateY(-2px);}
+
+  .status-pill{
+    margin-top:38px; display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#C9D4CB;
+    border-top:1px solid rgba(246,243,236,0.18); padding-top:18px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--blush-deep); box-shadow:0 0 0 4px rgba(197,127,111,0.18);}
+
+  /* compact / mirror graphic */
+  .hero-art{position:relative; z-index:2; display:flex; justify-content:center; align-items:center; height:420px;}
+  .compact{position:relative; width:340px; height:340px;}
+  .ring{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(246,243,236,0.22);}
+  .ring2{inset:34px; border-color:rgba(246,243,236,0.32);}
+  .ring3{inset:68px; border-color:rgba(182,153,90,0.55);}
+  .glass{
+    position:absolute; inset:90px; border-radius:50%;
+    background:radial-gradient(60% 55% at 35% 30%, rgba(255,255,255,0.55), rgba(255,255,255,0.05) 60%),
+               radial-gradient(circle at 65% 70%, var(--blush) 0%, rgba(226,169,155,0.15) 55%, transparent 75%);
+    filter:blur(0.3px);
+  }
+  .swatch-orbit{position:absolute; inset:0;}
+  .swatch{position:absolute; width:18px; height:18px; border-radius:50%; box-shadow:0 2px 10px rgba(0,0,0,0.25);}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{height:260px; margin-top:10px;}
+    .compact{width:230px; height:230px;}
+  }
+
+  /* ---------- SECTION SHELLS ---------- */
+  section{position:relative; padding:120px 0;}
+  @media (max-width:760px){section{padding:80px 0;}}
+  .section-head{max-width:620px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(34px,4.4vw,50px); margin-top:14px;}
+  .section-head p{color:var(--ink-soft); margin-top:18px; font-size:16px;}
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- HANGUL WATERMARK ---------- */
+  .hangul-mark{
+    position:absolute; right:4%; top:50%; transform:translateY(-50%);
+    font-family:'Italiana',serif; font-size:min(26vw,360px); line-height:1;
+    color:var(--ink); opacity:0.045; pointer-events:none; user-select:none; z-index:0;
+    white-space:nowrap;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--paper);}
+  .service-list{position:relative; z-index:1; border-top:1px solid var(--paper-line);}
+  .service-row{
+    display:grid; grid-template-columns:28px 1fr auto; align-items:center; gap:26px;
+    padding:30px 0; border-bottom:1px solid var(--paper-line);
+    transition:padding-left .35s var(--ease);
+  }
+  .service-row:hover{padding-left:10px;}
+  .swatch-dot{width:16px; height:16px; border-radius:50%;}
+  .service-name{font-family:'Italiana',serif; font-size:26px;}
+  .service-desc{display:block; font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink-soft); margin-top:6px; font-weight:400;}
+  .service-tag{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--celadon-deep); text-align:right; letter-spacing:.05em;}
+  @media (max-width:600px){
+    .service-row{grid-template-columns:20px 1fr; }
+    .service-tag{grid-column:2; text-align:left; margin-top:6px;}
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .reviews{background:var(--celadon-deeper); color:var(--cream);}
+  .reviews .eyebrow{color:var(--blush);}
+  .reviews .section-head h2{color:var(--cream);}
+  .reviews .section-head p{color:#C9D4CB;}
+  .quote-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:900px){.quote-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.quote-grid{grid-template-columns:1fr;}}
+  .quote-card{
+    background:rgba(246,243,236,0.05);
+    border:1px solid rgba(246,243,236,0.14);
+    border-radius:4px;
+    padding:32px;
+    display:flex; flex-direction:column;
+  }
+  .quote-stars{color:var(--gold); font-size:14px; letter-spacing:2px; margin-bottom:16px;}
+  .quote-card p{font-family:'Italiana',serif; font-size:19px; line-height:1.42; margin:0 0 16px; flex-grow:1;}
+  .quote-source{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#9FB2A6;}
+  .score-banner{
+    display:flex; align-items:baseline; gap:18px; margin-top:60px; flex-wrap:wrap;
+    border-top:1px solid rgba(246,243,236,0.16); padding-top:34px;
+  }
+  .score-banner .big{font-family:'Italiana',serif; font-size:64px; color:var(--blush);}
+  .score-banner .meta{font-family:'JetBrains Mono',monospace; font-size:13px; color:#C9D4CB;}
+  .loyalty-line{
+    margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#C9D4CB;
+  }
+
+  /* ---------- VISIT ---------- */
+  .visit{background:var(--paper-deep);}
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;}
+  @media (max-width:860px){.visit-grid{grid-template-columns:1fr; gap:50px;}}
+  .info-line{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--paper-line);}
+  .info-line .label{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--celadon-deep); width:90px; flex-shrink:0; padding-top:3px;}
+  .info-line .value{font-size:16px;}
+  .info-line a.value:hover{color:var(--celadon-deep);}
+
+  .swatch-wall{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:14px;
+  }
+  .pan{aspect-ratio:1; border-radius:50%; box-shadow: inset 0 -4px 8px rgba(0,0,0,0.12), inset 0 3px 4px rgba(255,255,255,0.25);}
+  @media (max-width:480px){.swatch-wall{grid-template-columns:repeat(5,1fr);}}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:var(--celadon-deep); color:var(--cream); text-align:center; padding:110px 0;
+  }
+  .cta-banner h2{font-size:clamp(32px,5vw,56px); color:var(--cream); max-width:680px; margin:0 auto;}
+  .cta-banner .lede{color:#D9E2DA; max-width:480px; margin:22px auto 38px; font-size:16px;}
+  .cta-banner .cta-row{justify-content:center;}
+  .cta-banner .btn-ghost{border-color:rgba(246,243,236,0.4);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--celadon-deeper); color:#B9C7BD; padding:56px 0 34px; font-size:14px;}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; padding-bottom:32px; border-bottom:1px solid rgba(246,243,236,0.1);}
+  .foot-brand{font-family:'Italiana',serif; font-size:22px; color:var(--cream);}
+  .foot-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .foot-col-title{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--blush); text-transform:uppercase; margin-bottom:12px;}
+  .foot-col a, .foot-col p{display:block; margin:0 0 8px; color:#B9C7BD;}
+  .foot-col a:hover{color:var(--cream);}
+  .copyright{padding-top:24px; font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:'JetBrains Mono',monospace; color:#7E9486;}
+
+  /* sticky mobile call button */
+  .sticky-call{
+    display:none; position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+    z-index:60; background:var(--blush); color:#2A1B16; padding:14px 30px; border-radius:40px;
+    font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  }
+  @media (max-width:600px){.sticky-call{display:inline-flex; align-items:center; gap:8px;}}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav-inner">
+    <div class="nav-name"><b>LEE</b> · Korean Hair &amp; Makeup</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a href="tel:+14156800644" class="nav-call">(415) 680-0644</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow on-dark">Sunset District, San Francisco</p>
+      <h1>Korean Hair<br>&amp; Makeup,<br><em>by Lee.</em></h1>
+      <p class="lede">A relaxed, upscale salon known for understanding Asian and Korean hair texture — precise cuts, rich color, natural-looking perms, and the kind of attentive service that's kept clients coming back for years.</p>
+
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text"><b>4.9</b> · 114 Google reviews</span>
+      </div>
+
+      <div class="cta-row">
+        <a href="tel:+14156800644" class="btn btn-primary">Call (415) 680-0644</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Korean+Hair+%26+Makeup+by+Lee%2C+1590+Taraval+St%2C+San+Francisco%2C+CA+94116" target="_blank" rel="noopener" class="btn btn-ghost">Get Directions</a>
+      </div>
+
+      <div class="status-pill"><span class="dot"></span> Currently closed · Opens 10 AM Thursday</div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="compact">
+        <div class="ring"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+        <div class="glass"></div>
+        <div class="swatch-orbit">
+          <div class="swatch" style="background:#E2A99B; top:6%; left:48%;"></div>
+          <div class="swatch" style="background:#B6995A; top:46%; left:2%;"></div>
+          <div class="swatch" style="background:#6E8F7C; top:80%; left:30%;"></div>
+          <div class="swatch" style="background:#F6F3EC; top:72%; left:78%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="hangul-mark">헤어 · 메이크업</div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Menu</p>
+      <h2>Built around the things people<br>actually book us for.</h2>
+      <p>Every appointment is one-on-one — pricing depends on length, density, and what you're after, so we always confirm details on the phone first.</p>
+    </div>
+
+    <div class="service-list reveal">
+      <div class="service-row">
+        <span class="swatch-dot" style="background:#6E8F7C;"></span>
+        <div>
+          <span class="service-name">Haircut &amp; Style</span>
+          <span class="service-desc">Precision cutting for Asian and Korean hair texture, including the two-block — built to look right now and to grow out well.</span>
+        </div>
+        <span class="service-tag">$80–$140</span>
+      </div>
+      <div class="service-row">
+        <span class="swatch-dot" style="background:#C57F6F;"></span>
+        <div>
+          <span class="service-name">Color &amp; Balayage</span>
+          <span class="service-desc">Full color, root touch-ups, and hand-painted balayage — formulated for your tone, not a chart.</span>
+        </div>
+        <span class="service-tag">$120–$200+</span>
+      </div>
+      <div class="service-row">
+        <span class="swatch-dot" style="background:#B6995A;"></span>
+        <div>
+          <span class="service-name">Korean Digital Perm</span>
+          <span class="service-desc">Soft, natural-looking curls and lasting volume — popular with both men and women, and a true salon specialty.</span>
+        </div>
+        <span class="service-tag">$100–$200+</span>
+      </div>
+      <div class="service-row">
+        <span class="swatch-dot" style="background:#E2A99B;"></span>
+        <div>
+          <span class="service-name">Makeup Application</span>
+          <span class="service-desc">Clean, K-beauty-influenced makeup for everyday wear or a night out.</span>
+        </div>
+        <span class="service-tag">Call to book</span>
+      </div>
+      <div class="service-row">
+        <span class="swatch-dot" style="background:#33493D;"></span>
+        <div>
+          <span class="service-name">Bridal &amp; Special Occasion</span>
+          <span class="service-desc">Hair and makeup together for weddings, photoshoots, and the big nights.</span>
+        </div>
+        <span class="service-tag">Inquire</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What People Say</p>
+      <h2>114 reviews. One pattern.</h2>
+      <p>The same few things come up again and again: how well Lee understands Asian and Korean hair texture, how a cut still looks right two months later, and how comfortable the whole visit feels.</p>
+    </div>
+
+    <div class="quote-grid reveal">
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <p>Cuts with real attention to Asian hair texture — looks great right away, and even better as it grows out.</p>
+        <div class="quote-source">— Min Ji Kim, Google review</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <p>"Such an amazing taste!! His salon is very clean and beautiful — felt like a secret garden."</p>
+        <div class="quote-source">— jun im, Google review</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <p>"Simply the best Asian/Korean hair stylist in the San Francisco Bay Area, hands down."</p>
+        <div class="quote-source">— Jason Zhao, Google review</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <p>Drives up from San Jose just for Lee — and has, for the past five years running.</p>
+        <div class="quote-source">— Wey-Wey Su, Google review</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <p>Knows exactly how to cut men's hair so it doesn't stick out the sides — a problem most stylists never solve.</p>
+        <div class="quote-source">— Andrew Xu, Google review</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <p>Took extra care around previously damaged hair from another salon's perm, treating it gently instead of pushing through.</p>
+        <div class="quote-source">— C., Local Guide</div>
+      </div>
+    </div>
+
+    <div class="score-banner reveal">
+      <span class="big">4.9</span>
+      <span class="meta">average rating<br>across 114 Google reviews</span>
+    </div>
+    <div class="loyalty-line reveal">Several clients have been with Lee for 4–8 years — some driving in from San Jose and the South Bay just to see him.</div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <p class="eyebrow">Find Us</p>
+      <h2 style="font-size:clamp(30px,4vw,44px); margin-top:14px;">In the Sunset, by appointment.</h2>
+
+      <div style="margin-top:36px;">
+        <div class="info-line">
+          <span class="label">Address</span>
+          <a class="value" href="https://www.google.com/maps/search/?api=1&query=1590+Taraval+St%2C+San+Francisco%2C+CA+94116" target="_blank" rel="noopener">1590 Taraval St, San Francisco, CA 94116</a>
+        </div>
+        <div class="info-line">
+          <span class="label">Phone</span>
+          <a class="value" href="tel:+14156800644">(415) 680-0644</a>
+        </div>
+        <div class="info-line">
+          <span class="label">Today</span>
+          <span class="value">Closed · opens 10 AM Thursday</span>
+        </div>
+        <div class="info-line">
+          <span class="label">Category</span>
+          <span class="value">Hair salon · has restroom</span>
+        </div>
+      </div>
+
+      <div class="cta-row" style="margin-top:36px;">
+        <a href="tel:+14156800644" class="btn btn-primary" style="background:var(--celadon-deep); color:var(--cream);">Call (415) 680-0644</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Korean+Hair+%26+Makeup+by+Lee%2C+1590+Taraval+St%2C+San+Francisco%2C+CA+94116" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:var(--ink); color:var(--ink);">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow">The Palette</p>
+      <h2 style="font-size:clamp(30px,4vw,44px); margin-top:14px; margin-bottom:28px;">A studio, in swatches.</h2>
+      <div class="swatch-wall" aria-hidden="true">
+        <div class="pan" style="background:#6E8F7C;"></div>
+        <div class="pan" style="background:#E2A99B;"></div>
+        <div class="pan" style="background:#B6995A;"></div>
+        <div class="pan" style="background:#33493D;"></div>
+        <div class="pan" style="background:#C57F6F;"></div>
+        <div class="pan" style="background:#E1E7DF;"></div>
+        <div class="pan" style="background:#4D5750;"></div>
+        <div class="pan" style="background:#9FB2A6;"></div>
+        <div class="pan" style="background:#26352C;"></div>
+        <div class="pan" style="background:#D9E2DA;"></div>
+        <div class="pan" style="background:#F6F3EC;"></div>
+        <div class="pan" style="background:#3C5749;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="wrap reveal">
+    <p class="eyebrow on-dark">Ready When You Are</p>
+    <h2>Book your next cut, color, or look — call Lee directly.</h2>
+    <p class="lede">No app, no booking widget — just a phone call and a chair waiting for you in the Sunset.</p>
+    <div class="cta-row">
+      <a href="tel:+14156800644" class="btn btn-primary">Call (415) 680-0644</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Korean+Hair+%26+Makeup+by+Lee%2C+1590+Taraval+St%2C+San+Francisco%2C+CA+94116" target="_blank" rel="noopener" class="btn btn-ghost">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Lee — Korean Hair &amp; Makeup</div>
+        <p style="max-width:280px; margin-top:10px;">A relaxed, upscale hair salon in San Francisco's Sunset District.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <div class="foot-col-title">Visit</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=1590+Taraval+St%2C+San+Francisco%2C+CA+94116" target="_blank" rel="noopener">1590 Taraval St</a>
+          <p>San Francisco, CA 94116</p>
+        </div>
+        <div class="foot-col">
+          <div class="foot-col-title">Contact</div>
+          <a href="tel:+14156800644">(415) 680-0644</a>
+          <p>Closed · opens 10 AM Thu</p>
+        </div>
+        <div class="foot-col">
+          <div class="foot-col-title">On the page</div>
+          <a href="#services">Services</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#visit">Visit</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Korean Hair &amp; Makeup by Lee</span>
+      <span>4.9 ★ — 114 Google reviews</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+14156800644" class="sticky-call">Call now · (415) 680-0644</a>
+
+<script>
+  // header solid-on-scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('solid', window.scrollY > 40);
+  });
+
+  // mobile nav
+  const burger = document.getElementById('navBurger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
